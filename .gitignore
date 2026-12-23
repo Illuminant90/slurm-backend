@@ -15,3 +15,17 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Slurm secrets
+slurm-cluster/config/munge/munge.key
+
+# Slurm build artifacts
+slurm-cluster/packages/*.ddeb
+slurm-cluster/packages/*.build
+slurm-cluster/packages/*.buildinfo
+slurm-cluster/packages/*.changes
+
+# Slurm source archives and directories
+slurm-cluster/slurm-*/
+slurm-cluster/*.tar.bz2
+slurm-cluster/*.zip

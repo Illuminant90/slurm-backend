@@ -1,0 +1,5 @@
+packages/slurm/
+packages/*.ddeb
+packages/*.build
+packages/*.buildinfo
+packages/*.changes

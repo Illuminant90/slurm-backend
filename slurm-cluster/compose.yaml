@@ -1,0 +1,42 @@
+services:
+  controller:
+    image: slurm-controller:test
+    container_name: slurm-controller
+    hostname: controller
+    entrypoint: ["/bin/bash", "/scripts/start-controller.sh"]
+    volumes:
+      - ./config/cgroup.conf:/etc/slurm/cgroup.conf:ro
+      - ./config/slurm.conf:/etc/slurm/slurm.conf:ro
+      - ./config/munge/munge.key:/etc/munge/munge.key:ro
+      - ./scripts/start-controller.sh:/scripts/start-controller.sh:ro
+      - slurmctld-state:/var/spool/slurmctld
+      - slurm-logs:/var/log/slurm
+    ports:
+      - "6817:6817"
+    networks:
+      - slurm-net
+
+  compute:
+    image: slurm-compute:test
+    container_name: slurm-compute
+    hostname: compute
+    entrypoint: ["/bin/bash", "/scripts/start-compute.sh"]
+    volumes:
+      - ./config/cgroup.conf:/etc/slurm/cgroup.conf:ro
+      - ./config/slurm.conf:/etc/slurm/slurm.conf:ro
+      - ./config/munge/munge.key:/etc/munge/munge.key:ro
+      - ./scripts/start-compute.sh:/scripts/start-compute.sh:ro
+      - slurmd-state:/var/spool/slurmd
+    networks:
+      - slurm-net
+    depends_on:
+      - controller
+
+volumes:
+  slurmctld-state:
+  slurmd-state:
+  slurm-logs:
+
+networks:
+  slurm-net:
+    driver: bridge

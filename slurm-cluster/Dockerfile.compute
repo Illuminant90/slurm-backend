@@ -1,0 +1,23 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        munge \
+        libmunge2 \
+        ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY packages/ /tmp/packages/
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        /tmp/packages/slurm-smd_26.11.1-1_amd64.deb \
+        /tmp/packages/slurm-smd-slurmd_26.11.1-1_amd64.deb && \
+    rm -rf /tmp/packages /var/lib/apt/lists/*
+RUN groupadd --system --gid 64030 slurm && \
+    useradd --system --uid 64030 --gid slurm \
+        --home-dir /var/lib/slurm \
+        --create-home \
+        --shell /usr/sbin/nologin slurm
