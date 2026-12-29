@@ -11,6 +11,7 @@ services:
       - ./scripts/start-controller.sh:/scripts/start-controller.sh:ro
       - slurmctld-state:/var/spool/slurmctld
       - slurm-logs:/var/log/slurm
+      - ./jobs:/shared/jobs
     ports:
       - "6817:6817"
     networks:
@@ -27,6 +28,7 @@ services:
       - ./config/munge/munge.key:/etc/munge/munge.key:ro
       - ./scripts/start-compute.sh:/scripts/start-compute.sh:ro
       - slurmd-state:/var/spool/slurmd
+      - ./jobs:/shared/jobs
     networks:
       - slurm-net
     depends_on:

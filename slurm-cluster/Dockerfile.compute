@@ -4,9 +4,10 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        munge \
-        libmunge2 \
-        ca-certificates && \
+    munge \
+    libmunge2 \
+    ca-certificates \
+    python3 && \
     rm -rf /var/lib/apt/lists/*
 
 COPY packages/ /tmp/packages/
